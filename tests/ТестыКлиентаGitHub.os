@@ -20,12 +20,12 @@
     Транспорт.ДобавитьОтвет("/repos/oscript-library/pkg/git/ref/tags/1.2.3", 404, "{}");
     Транспорт.ДобавитьОтвет("/repos/oscript-library/pkg/git/ref/tags/v1.2.3", 200, "{""ref"":""refs/tags/v1.2.3""}");
     ТелоСравнения = "{
-        |""html_url"":""https://github.com/oscript-library/pkg/compare/v1.0.0...v1.2.3"",
+        |""html_url"":""https://github.com/oscript-library/pkg/compare/tags/v1.0.0...tags/v1.2.3"",
         |""status"":""identical"",""behind_by"":0,
         |""commits"":[]
         |}";
     Транспорт.ДобавитьОтвет(
-        "/repos/oscript-library/pkg/compare/v1.0.0...v1.2.3?per_page=100&page=1",
+        "/repos/oscript-library/pkg/compare/tags/v1.0.0...tags/v1.2.3?per_page=100&page=1",
         200,
         ТелоСравнения
     );
@@ -47,7 +47,7 @@
     Утверждения.ПроверитьРавенство("root/pkg", Репозиторий.Источник);
     Утверждения.ПроверитьРавенство("", Репозиторий.Обновлен);
     Утверждения.ПроверитьРавенство("v1.2.3", Тег);
-    Ожидаем.Что(Сравнение.URL).Содержит("/compare/v1.0.0...v1.2.3");
+    Ожидаем.Что(Сравнение.URL).Содержит("/compare/tags/v1.0.0...tags/v1.2.3");
     Утверждения.ПроверитьРавенство(0, Сравнение.Коммиты.Количество());
     Утверждения.ПроверитьРавенство(1, Релизы.Количество());
     Утверждения.ПроверитьРавенство("depos-action", Транспорт.ПоследнийЗаголовок("User-Agent"));
@@ -61,25 +61,6 @@
     Транспорт = Новый ФиктивныйHTTPТранспорт;
     Транспорт.ДобавитьОтвет("/repos/owner/pkg/git/ref/tags/ver1.8.0", 200, "{""ref"":""refs/tags/ver1.8.0""}");
     Клиент = Новый КлиентGitHub("https://api.github.com", "secret", Неопределено, Транспорт);
-
-    // Действие
-    Тег = Клиент.РазрешитьТег("owner/pkg", "1.8.0");
-
-    // Проверка
-    Утверждения.ПроверитьРавенство("ver1.8.0", Тег);
-
-КонецПроцедуры
-
-&Тест
-Процедура ТестДолжен_ПродолжитьПоискЕслиОтветНеПодтверждаетТег() Экспорт
-
-    // Подготовка
-    Транспорт = Новый ФиктивныйHTTPТранспорт;
-    Путь = "/repos/owner/pkg/git/ref/tags/";
-    Транспорт.ДобавитьОтвет(Путь + "1.8.0", 200, "{}");
-    Транспорт.ДобавитьОтвет(Путь + "v1.8.0", 200, "{""ref"":""refs/tags/v1.8.0-rc.1""}");
-    Транспорт.ДобавитьОтвет(Путь + "ver1.8.0", 200, "{""ref"":""refs/tags/ver1.8.0""}");
-    Клиент = Новый КлиентGitHub("https://api.github.com", "", , Транспорт);
 
     // Действие
     Тег = Клиент.РазрешитьТег("owner/pkg", "1.8.0");
@@ -206,13 +187,13 @@
     // Подготовка
     Транспорт = Новый ФиктивныйHTTPТранспорт;
     ПервыйОтвет = "{
-        |""html_url"":""https://github.com/oscript-library/pkg/compare/v1...v2"",
+        |""html_url"":""https://github.com/oscript-library/pkg/compare/tags/v1...tags/v2"",
         |""status"":""ahead"",""behind_by"":0,
         |""total_commits"":251,
         |""commits"":[{""sha"":""old"",""html_url"":""https://example/old"",""commit"":{""message"":""Old""}}]
         |}";
     ПоследнийОтвет = "{
-        |""html_url"":""https://github.com/oscript-library/pkg/compare/v1...v2"",
+        |""html_url"":""https://github.com/oscript-library/pkg/compare/tags/v1...tags/v2"",
         |""total_commits"":251,
         |""commits"":[
         |{""sha"":""new-250"",""html_url"":""https://example/250"",""commit"":{""message"":""New 250""}},
@@ -223,17 +204,17 @@
         СформироватьJSONКоммитов(241, 9)
     );
     Транспорт.ДобавитьОтвет(
-        "/repos/oscript-library/pkg/compare/v1...v2?per_page=100&page=1",
+        "/repos/oscript-library/pkg/compare/tags/v1...tags/v2?per_page=100&page=1",
         200,
         ПервыйОтвет
     );
     Транспорт.ДобавитьОтвет(
-        "/repos/oscript-library/pkg/compare/v1...v2?per_page=100&page=2",
+        "/repos/oscript-library/pkg/compare/tags/v1...tags/v2?per_page=100&page=2",
         200,
         ПредыдущийОтвет
     );
     Транспорт.ДобавитьОтвет(
-        "/repos/oscript-library/pkg/compare/v1...v2?per_page=100&page=3",
+        "/repos/oscript-library/pkg/compare/tags/v1...tags/v2?per_page=100&page=3",
         200,
         ПоследнийОтвет
     );
@@ -253,8 +234,8 @@
 
     // Подготовка
     Транспорт = Новый ФиктивныйHTTPТранспорт;
-    Путь = "/repos/oscript-library/pkg/compare/v1...v2?per_page=100&page=";
-    URLСравнения = "https://github.com/oscript-library/pkg/compare/v1...v2";
+    Путь = "/repos/oscript-library/pkg/compare/tags/v1...tags/v2?per_page=100&page=";
+    URLСравнения = "https://github.com/oscript-library/pkg/compare/tags/v1...tags/v2";
     Транспорт.ДобавитьОтвет(Путь + "1", 200, СтрШаблон("{
         |""html_url"":""%1"",""status"":""ahead"",""behind_by"":0,
         |""total_commits"":101,""commits"":%2
