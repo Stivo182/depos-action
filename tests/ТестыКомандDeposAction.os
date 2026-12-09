@@ -315,7 +315,7 @@
     Ожидаем.Что(Вывод).Содержит("build(deps): Bump semver 1.0.0 → 1.1.0");
     Ожидаем.Что(Вывод).Содержит("Strategy: `latest` · OneScript: `2.2.0`");
     Ожидаем.Что(Вывод).Содержит("<!-- depos-action: managed pull request -->");
-    Ожидаем.Что(Вывод).Содержит("[semver](https://github.com/oscript-library/semver)");
+    Ожидаем.Что(Вывод).Содержит("[semver](https://github.com/owner/semver-source)");
     Ожидаем.Что(Вывод).Не_().Содержит("Notes from fixture");
 
     ПроверитьНетВозвратовКаретки(ПутьВывода);
