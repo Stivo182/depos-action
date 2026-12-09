@@ -90,7 +90,11 @@ jobs:
           REPORT: ${{ runner.temp }}/depos-report.json
         run: |
           set -euo pipefail
-          jq -e 'type == "array" and length > 0' "$REPORT" >/dev/null
+          jq -e '
+            .schemaVersion == 1 and .command == "upgrade" and .status == "ok"
+            and .data.modified == true
+            and (.data.changes | type == "array" and length > 0)
+          ' "$REPORT" >/dev/null
           if git diff --quiet -- tests/fixtures/packagedef; then
             echo "Файл packagedef не был обновлён" >&2
             exit 1

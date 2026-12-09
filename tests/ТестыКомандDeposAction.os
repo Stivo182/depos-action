@@ -349,10 +349,15 @@
     ПутьОтчета = ОбъединитьПути(_Каталог, "invalid.json");
     ПутьВывода = ОбъединитьПути(_Каталог, "github-output");
     ЗаписатьФайл(ПутьВывода, "");
+
     _Среда.Вставить("DEPOS_REPORT_PATH", ПутьОтчета);
     _Среда.Вставить("GITHUB_OUTPUT", ПутьВывода);
     _Среда.Вставить("GH_TOKEN", "");
+
     Примеры = МассивИз("[]", "{""packageName"":""semver""}", "[{""packageName"":""semver""}]");
+    Примеры.Добавить(
+        "{""schemaVersion"":1,""command"":""upgrade"",""status"":""ok"",""data"":{""changes"":[]}}"
+    );
 
     Для Каждого Пример Из Примеры Цикл
         ЗаписатьФайл(ПутьОтчета, Пример);
@@ -510,7 +515,9 @@
 
 Функция ОтчетОбОбновлении()
 
-    Возврат "[{""packageName"":""semver"",""currentMinVersion"":""1.0.0"",""targetMinVersion"":""1.1.0""}]";
+    Возврат "{""schemaVersion"":1,""command"":""upgrade"",""status"":""ok"",""data"":{
+        |""modified"":true,""changes"":[
+        |{""packageName"":""semver"",""fromMinVersion"":""1.0.0"",""toMinVersion"":""1.1.0""}]}}";
 
 КонецФункции
 
