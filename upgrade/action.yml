@@ -20,7 +20,7 @@ inputs:
   depos-version:
     description: Версия depos для установки через opm
     required: false
-    default: 0.8.0
+    default: 0.9.0
   output:
     description: Путь для сохранения JSON-отчёта об обновлениях.
     required: false
